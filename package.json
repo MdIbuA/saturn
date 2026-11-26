@@ -1,8 +1,28 @@
 {
   "name": "saturn",
   "private": true,
-  "description": "SATURN — an open atlas of where lead has been found in India, every value traceable to its source. Kiroween 2026, Frankenstein category.",
+  "description": "♄ SATURN — an open atlas of where lead has been found in India, every value traceable to its source. Kiroween 2026, Frankenstein category.",
+  "keywords": [
+    "kiroween",
+    "kiroween2026",
+    "lead-testing",
+    "public-health",
+    "india",
+    "data-integrity",
+    "property-based-testing",
+    "data-quality",
+    "open-data"
+  ],
+  "homepage": "https://github.com/MdIbuA/kiroween#readme",
+  "bugs": {
+    "url": "https://github.com/MdIbuA/kiroween/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MdIbuA/kiroween.git"
+  },
   "license": "MIT",
+  "author": "Mohamed Ibrahim Abdullah",
   "packageManager": "pnpm@9.12.0",
   "engines": { "node": ">=20" },
   "scripts": {
