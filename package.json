@@ -13,13 +13,13 @@
     "data-quality",
     "open-data"
   ],
-  "homepage": "https://github.com/MdIbuA/kiroween#readme",
+  "homepage": "https://github.com/MdIbuA/saturn#readme",
   "bugs": {
-    "url": "https://github.com/MdIbuA/kiroween/issues"
+    "url": "https://github.com/MdIbuA/saturn/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MdIbuA/kiroween.git"
+    "url": "git+https://github.com/MdIbuA/saturn.git"
   },
   "license": "MIT",
   "author": "Mohamed Ibrahim Abdullah",

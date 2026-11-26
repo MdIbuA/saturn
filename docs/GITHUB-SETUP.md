@@ -2,7 +2,7 @@
 
 ## Add Repository Description
 
-Go to https://github.com/MdIbuA/kiroween/settings and add:
+Go to https://github.com/MdIbuA/saturn/settings and add:
 
 **Description:**
 ```
@@ -36,7 +36,7 @@ kiro
 If you have `gh` installed:
 
 ```bash
-gh repo edit MdIbuA/kiroween \
+gh repo edit MdIbuA/saturn \
   --description "♄ SATURN — An open atlas of lead contamination in India. Every test traceable to its source. Built with Kiro for Kiroween 2026." \
   --homepage "https://kiro.dev" \
   --add-topic "kiroween,kiroween2026,hackathon,lead-testing,public-health,india,data-integrity,property-based-testing,typescript"
