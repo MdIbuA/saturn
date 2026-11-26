@@ -1,0 +1,23 @@
+{
+  "name": "@saturn/ingest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "saturn-ingest": "./src/cli.ts"
+  },
+  "scripts": {
+    "ingest": "tsx src/cli.ts ingest",
+    "review": "tsx src/cli.ts review",
+    "validate": "tsx src/cli.ts validate"
+  },
+  "dependencies": {
+    "@saturn/core": "workspace:*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3"
+  }
+}

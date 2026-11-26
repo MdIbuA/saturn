@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "saturn-atlas": {
+      "command": "node",
+      "args": ["packages/mcp/dist/index.js"],
+      "env": {
+        "SATURN_RECORDS": "data/records.jsonl"
+      },
+      "disabled": false,
+      "autoApprove": ["search_records", "get_record", "district_summary", "list_sources"]
+    }
+  }
+}

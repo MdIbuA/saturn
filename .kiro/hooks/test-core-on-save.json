@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run core property tests on save",
+      "trigger": "PostFileSave",
+      "matcher": "packages/core/src/.*\\.ts$",
+      "action": { "type": "command", "command": "pnpm --filter @saturn/core exec vitest run" }
+    }
+  ]
+}

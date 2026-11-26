@@ -1,0 +1,16 @@
+# Never ignore .kiro — Kiroween requires it at the repo root.
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+playwright-report/
+# Source documents may be copyrighted: commit links in docs/SOURCES-SEED.md, not the files.
+sources/inbox/*
+!sources/inbox/.gitkeep
+sources/processed/*
+!sources/processed/.gitkeep
+data/staging.rejects.jsonl

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Draft records from a new source",
+      "trigger": "PostFileSave",
+      "matcher": "sources/inbox/.*\\.(pdf|csv)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new source file was saved in sources/inbox/. Follow .kiro/steering/extraction.md and .kiro/steering/data-integrity.md. 1) If it is a CSV, check that a matching .meta.json sidecar exists; if not, stop and ask me for title, owner, year and location precision. 2) Run `pnpm ingest <that file>`. 3) Summarise the result: number of drafts written to data/staging.jsonl, number of rejects and their reasons, and any values you are unsure about with page numbers. 4) Never set verification to verified and never edit data/records.jsonl. 5) End by telling me to run `pnpm review`."
+      }
+    }
+  ]
+}

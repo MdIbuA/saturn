@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate dataset when data files change",
+      "trigger": "PostFileSave",
+      "matcher": "data/.*\\.(jsonl|json)$",
+      "action": { "type": "command", "command": "pnpm validate:data" }
+    }
+  ]
+}

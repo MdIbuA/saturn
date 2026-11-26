@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Integrity and safety review before stopping",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Before finishing, review every file you changed in this session against .kiro/steering/data-integrity.md and .kiro/steering/safety-and-ethics.md. Check for: invented or placeholder lead values outside __fixtures__; records without source url and page; any code path that sets verification to verified outside review; vendor or brand names shown without vendorNamedBySource; wording that calls a product safe or gives medical advice; API keys, tokens or .env values in tracked files; .kiro listed in .gitignore. Report each problem with file and line and fix it, or say clearly that none were found."
+      }
+    }
+  ]
+}
