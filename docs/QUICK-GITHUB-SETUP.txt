@@ -1,0 +1,40 @@
+════════════════════════════════════════════════════════════════
+ QUICK GITHUB REPOSITORY SETUP
+════════════════════════════════════════════════════════════════
+
+Go to: https://github.com/MdIbuA/saturn/settings
+
+──────────────────────────────────────────────────────────────
+ DESCRIPTION (copy-paste):
+──────────────────────────────────────────────────────────────
+♄ SATURN — An open atlas of lead contamination in India. Every test traceable to its source. Built with Kiro for Kiroween 2026 (Frankenstein category).
+
+──────────────────────────────────────────────────────────────
+ WEBSITE (copy-paste):
+──────────────────────────────────────────────────────────────
+https://kiro.dev
+
+──────────────────────────────────────────────────────────────
+ TOPICS (add one by one or comma-separated):
+──────────────────────────────────────────────────────────────
+kiroween
+kiroween2026
+hackathon
+frankenstein
+lead-testing
+public-health
+india
+data-integrity
+property-based-testing
+typescript
+pnpm
+zod
+vitest
+kiro
+
+──────────────────────────────────────────────────────────────
+ GITHUB CLI ALTERNATIVE (if you have gh installed):
+──────────────────────────────────────────────────────────────
+gh repo edit MdIbuA/saturn --description "♄ SATURN — An open atlas of lead contamination in India. Every test traceable to its source. Built with Kiro for Kiroween 2026." --homepage "https://kiro.dev" --add-topic "kiroween,kiroween2026,hackathon,frankenstein,lead-testing,public-health,india,data-integrity,property-based-testing,typescript,pnpm,zod,vitest,kiro"
+
+════════════════════════════════════════════════════════════════
