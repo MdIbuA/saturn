@@ -1,7 +1,7 @@
 # ♄ SATURN — the lead hunter
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://img.shields.io/badge/tests-24%20passing-brightgreen)](packages/core/src)
+[![Tests](https://img.shields.io/badge/tests-55%20passing-brightgreen)](packages/core/src)
 [![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-blue)](https://kiro.dev/kiroween)
 [![Category](https://img.shields.io/badge/Category-Frankenstein-purple)](https://kiro.dev/kiroween)
 
@@ -23,17 +23,11 @@ Built with [Kiro](https://kiro.dev) for **[Kiroween 2026](https://kiro.dev/kirow
   - Zod schemas: `Record`, `DraftRecord`, `Threshold`, `Source`
   - Unit conversion with measure separation (mass fraction vs leachate)
   - `Result<T, E>` type for type-safe error handling
-  - **24 property tests passing** (P1: unit round-trip, P2: measure separation, P3: provenance required)
-- **`@saturn/ingest`** — CLI with data validation (`pnpm validate:data`)
-- **All Kiro infrastructure**:
-  - 9 steering files (data integrity, safety, tech, testing)
-  - 3 specs with EARS requirements
-  - 4 automated hooks (test on save, validate on save, source intake, integrity review)
+  **Status**: Day 2 — Core logic complete (Tasks 1-4 ✓)
 
 ### 📋 Next Up
 
 Following [`docs/START-HERE.md`](docs/START-HERE.md) timeline:
-- **Day 2 (Sat)**: Risk bands, thresholds, record identity, deduplication
 - **Day 3 (Sun)**: XRF CSV and PDF extraction with LLM
 - **Day 4 (Mon)**: Real data ingestion and verification
 

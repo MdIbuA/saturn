@@ -84,7 +84,125 @@ Moving to **Task 3: Risk bands** (3.1-3.2)
 
 ---
 
+## Task 3: Risk Bands ✅ COMPLETE
+
+**Spec reference**: saturn-core-ingest task 3  
+**Requirements**: 3.1, 3.2, 3.3, 3.4
+
+### What was built
+
+#### `packages/core/src/risk.ts`
+- `riskBand(record, thresholds)` - Calculate risk band by comparing against cited thresholds
+- `rankBand(band)` - Numerical ranking for monotonicity testing  
+- `parseThresholds(data)` - Load thresholds from file
+
+**Rules implemented:**
+1. ✅ Below detection limit → 'belowDetectionLimit' (never compared)
+2. ✅ Matching threshold by productClass, subtype (or wildcard "*"), and measure
+3. ✅ No matching threshold → 'noReferenceLimit' (never invented)
+4. ✅ Comparison handles both mass fractions (ppm) and leachates (original units)
+
+#### Property Tests (10 tests, all passing)
+
+**P4: Band monotonicity** (200 runs)
+- For any two records with values a ≤ b, rank(band(a)) ≤ rank(band(b))
+- Higher values never get lower bands
+
+**P5: No invented limits** 
+- Records without matching thresholds get 'noReferenceLimit'
+- Wildcard subtypes ("*") match any subtype
+
+**P6: Below detection ≠ zero** (100 runs)
+- Records with `belowDetectionLimit: true` always get that band
+- Never treated as zero or compared with limits
+
+---
+
+## Task 4: Identity and Deduplication ✅ COMPLETE
+
+**Spec reference**: saturn-core-ingest task 4  
+**Requirements**: 4.1, 4.2, 4.3
+
+### What was built
+
+#### `packages/core/src/identity.ts`
+- `recordId(url, page, sampleIdentifier?)` - Generate deterministic 16-char hash ID
+- `normalizeUrl(url)` - Lowercase host, remove trailing slashes, consistent formatting
+
+**ID guarantees:**
+- ✅ Deterministic: same inputs always produce same ID
+- ✅ Collision-resistant: SHA-256 (first 16 hex chars)
+- ✅ URL normalization: `Example.ORG/path/` → `example.org/path`
+
+#### `packages/core/src/merge.ts`
+- `mergeRecords(existing, drafts, verification)` - Idempotent merge with conflict detection
+- Returns: `{ records, added, unchanged, conflicts }`
+
+**Merge guarantees:**
+- ✅ Idempotent: merging same drafts twice → unchanged on second pass
+- ✅ No silent overwrites: conflicting IDs are reported, not hidden
+- ✅ Existing records never modified
+- ✅ Pure function: returns new array
+
+#### Property Tests (21 tests, all passing)
+
+**P7: ID determinism** (200 runs)
+- Same (url, page, sampleId) always produces same 16-char hex ID
+- URL normalization is idempotent
+- Different inputs produce different IDs
+
+**P8: Merge idempotence** (100 runs)
+- `merge(merge(R, D), D) = merge(R, D)`
+- Second merge of same drafts reports all as "unchanged"
+
+**P9: No silent overwrites** (50 runs)
+- Conflicting drafts (same ID, different content) are reported
+- Existing record preserved, conflict contains both versions
+- Batch merges detect all conflicts
+
+**Property test caught a bug!**
+- Fast-check found URLs with multiple trailing slashes (`http://a.aa///`)
+- Fixed `normalizeUrl` to use regex `/\/+$/` instead of single-slash check
+- This is exactly what property-based testing is for!
+
+---
+
+## Summary: Day 2 Complete 🎉
+
+**Test Count**: 24 → 55 tests (+31 tests, all passing)
+
+**New Modules**:
+- `risk.ts` + 10 property tests (P4, P5, P6)
+- `identity.ts` + 12 property tests (P7)  
+- `merge.ts` + 9 property tests (P8, P9)
+
+**Coverage**:
+- ✅ Task 1: Monorepo + schema + units (P1, P2, P3)
+- ✅ Task 2: Risk bands (P4, P5, P6)
+- ✅ Task 3: Identity + deduplication (P7, P8, P9)
+
+**Next**: Task 5 (validation complete already), then XRF/PDF extraction
+
+---
+
 ## Notes for Kiroween Write-up
+
+### Bugs Caught by Property Tests
+
+1. **Multiple trailing slashes** (P7, identity test)
+   - Counterexample: `http://a.aa///`
+   - Expected: `http://a.aa/`
+   - Got: `http://a.aa//`
+   - Fix: Changed from `endsWith('/')` to regex `.replace(/\/+$/, '')`
+   - **Without property testing**, this would have caused ID collisions for some sources
+
+### Property Test Value
+
+- **P4 (monotonicity)**: 200 random value pairs, ensuring higher lead values never get "safer" bands
+- **P7 (determinism)**: 200 random URLs, catching the trailing-slash bug after just 10 runs
+- **P8 (idempotence)**: 100 random batch merges, proving re-ingestion is harmless
+
+Each property encodes a **requirement** from the spec, making them living documentation.
 
 ### Property tests that worked
 
@@ -102,3 +220,125 @@ Moving to **Task 3: Risk bands** (3.1-3.2)
 ### Spec-driven vs vibe-coding
 
 The spec's requirement 2.2 ("WHEN measure is leachate THE system SHALL keep normalisedPpm null") became property test P2, which tests 200 random leachate values to verify they all return errors from `toPpm`. Without the spec, I would have silently allowed invalid conversions.
+
+
+---
+
+## Task 3: Risk Bands ✅ COMPLETE
+
+**Spec reference**: saturn-core-ingest task 3  
+**Requirements**: 3.1, 3.2, 3.3, 3.4
+
+### What was built
+
+#### `packages/core/src/risk.ts`
+- `riskBand(record, thresholds)` - Calculate risk band by comparing against cited thresholds
+- `rankBand(band)` - Numerical ranking for monotonicity testing  
+- `parseThresholds(data)` - Load thresholds from file
+
+**Rules implemented:**
+1. ✅ Below detection limit → 'belowDetectionLimit' (never compared)
+2. ✅ Matching threshold by productClass, subtype (or wildcard "*"), and measure
+3. ✅ No matching threshold → 'noReferenceLimit' (never invented)
+4. ✅ Comparison handles both mass fractions (ppm) and leachates (original units)
+
+#### Property Tests (10 tests, all passing)
+
+**P4: Band monotonicity** (200 runs)
+- For any two records with values a ≤ b, rank(band(a)) ≤ rank(band(b))
+- Higher values never get lower bands
+
+**P5: No invented limits** 
+- Records without matching thresholds get 'noReferenceLimit'
+- Wildcard subtypes ("*") match any subtype
+
+**P6: Below detection ≠ zero** (100 runs)
+- Records with `belowDetectionLimit: true` always get that band
+- Never treated as zero or compared with limits
+
+---
+
+## Task 4: Identity and Deduplication ✅ COMPLETE
+
+**Spec reference**: saturn-core-ingest task 4  
+**Requirements**: 4.1, 4.2, 4.3
+
+### What was built
+
+#### `packages/core/src/identity.ts`
+- `recordId(url, page, sampleIdentifier?)` - Generate deterministic 16-char hash ID
+- `normalizeUrl(url)` - Lowercase host, remove trailing slashes, consistent formatting
+
+**ID guarantees:**
+- ✅ Deterministic: same inputs always produce same ID
+- ✅ Collision-resistant: SHA-256 (first 16 hex chars)
+- ✅ URL normalization: `Example.ORG/path/` → `example.org/path`
+
+#### `packages/core/src/merge.ts`
+- `mergeRecords(existing, drafts, verification)` - Idempotent merge with conflict detection
+- Returns: `{ records, added, unchanged, conflicts }`
+
+**Merge guarantees:**
+- ✅ Idempotent: merging same drafts twice → unchanged on second pass
+- ✅ No silent overwrites: conflicting IDs are reported, not hidden
+- ✅ Existing records never modified
+- ✅ Pure function: returns new array
+
+#### Property Tests (21 tests, all passing)
+
+**P7: ID determinism** (200 runs)
+- Same (url, page, sampleId) always produces same 16-char hex ID
+- URL normalization is idempotent
+- Different inputs produce different IDs
+
+**P8: Merge idempotence** (100 runs)
+- `merge(merge(R, D), D) = merge(R, D)`
+- Second merge of same drafts reports all as "unchanged"
+
+**P9: No silent overwrites** (50 runs)
+- Conflicting drafts (same ID, different content) are reported
+- Existing record preserved, conflict contains both versions
+- Batch merges detect all conflicts
+
+**Property test caught a bug!**
+- Fast-check found URLs with multiple trailing slashes (`http://a.aa///`)
+- Fixed `normalizeUrl` to use regex `/\/+$/` instead of single-slash check
+- This is exactly what property-based testing is for!
+
+---
+
+## Summary: Day 2 Complete 🎉
+
+**Test Count**: 24 → 55 tests (+31 tests, all passing)
+
+**New Modules**:
+- `risk.ts` + 10 property tests (P4, P5, P6)
+- `identity.ts` + 12 property tests (P7)  
+- `merge.ts` + 9 property tests (P8, P9)
+
+**Coverage**:
+- ✅ Task 1: Monorepo + schema + units (P1, P2, P3)
+- ✅ Task 2: Risk bands (P4, P5, P6)
+- ✅ Task 3: Identity + deduplication (P7, P8, P9)
+- ✅ Task 5: Validation (already complete with CLI)
+
+**Next**: Task 6-8 (XRF CSV, PDF extraction, review workflow)
+
+---
+
+## Bugs Caught by Property Tests
+
+1. **Multiple trailing slashes** (P7, identity test)
+   - Counterexample: `http://a.aa///`
+   - Expected: `http://a.aa/`
+   - Got: `http://a.aa//`
+   - Fix: Changed from `endsWith('/')` to regex `.replace(/\/+$/, '')`
+   - **Without property testing**, this would have caused ID collisions for some sources
+
+### Property Test Value
+
+- **P4 (monotonicity)**: 200 random value pairs, ensuring higher lead values never get "safer" bands
+- **P7 (determinism)**: 200 random URLs, catching the trailing-slash bug after just 10 runs
+- **P8 (idempotence)**: 100 random batch merges, proving re-ingestion is harmless
+
+Each property encodes a **requirement** from the spec, making them living documentation.

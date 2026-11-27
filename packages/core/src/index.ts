@@ -14,3 +14,10 @@ export * from './schema.js';
 
 // Unit conversion
 export * from './units.js';
+
+// Risk band calculation
+export * from './risk.js';
+
+// Record identity and deduplication
+export * from './identity.js';
+export * from './merge.js';
