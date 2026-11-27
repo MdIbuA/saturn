@@ -23,7 +23,7 @@ Built with [Kiro](https://kiro.dev) for **[Kiroween 2026](https://kiro.dev/kirow
   - Zod schemas: `Record`, `DraftRecord`, `Threshold`, `Source`
   - Unit conversion with measure separation (mass fraction vs leachate)
   - `Result<T, E>` type for type-safe error handling
-  **Status**: Day 2 — Core logic complete (Tasks 1-4 ✓)
+  **Status**: Day 2-3 — Data pipeline complete (Tasks 1-8 ✓)
 
 ### ✅ Completed
 
@@ -35,8 +35,13 @@ Built with [Kiro](https://kiro.dev) for **[Kiroween 2026](https://kiro.dev/kirow
   - `Result<T, E>` type for type-safe error handling
   - Risk band calculation with cited thresholds
   - Record ID generation and deduplication
+  - **XRF CSV import with metadata sidecar**
+  - **Interactive review workflow with conflict detection**
   - **55 property tests passing** (P1-P9, including bug caught by fast-check!)
-- **`@saturn/ingest`** — CLI with data validation (`pnpm validate:data`)
+- **`@saturn/ingest`** — CLI with data validation and XRF import
+  - `pnpm ingest sources/inbox/file.csv` - Import XRF instrument data
+  - `pnpm review` - Interactive draft approval workflow
+  - `pnpm validate:data` - Dataset integrity validation
 - **All Kiro infrastructure**:
   - 9 steering files (data integrity, safety, tech, testing)
   - 3 specs with EARS requirements
@@ -45,8 +50,8 @@ Built with [Kiro](https://kiro.dev) for **[Kiroween 2026](https://kiro.dev/kirow
 ### 📋 Next Up
 
 Following [`docs/START-HERE.md`](docs/START-HERE.md) timeline:
-- **Day 3 (Sun)**: XRF CSV and PDF extraction with LLM
-- **Day 4 (Mon)**: Real data ingestion and verification
+- **Day 4 (Mon)**: Real data ingestion and verification  
+- **Day 5 (Tue)**: Atlas map UI + district/record pages
 
 ---
 

@@ -342,3 +342,111 @@ The spec's requirement 2.2 ("WHEN measure is leachate THE system SHALL keep norm
 - **P8 (idempotence)**: 100 random batch merges, proving re-ingestion is harmless
 
 Each property encodes a **requirement** from the spec, making them living documentation.
+
+
+---
+
+## Task 6: XRF CSV Import ✅ COMPLETE
+
+**Spec reference**: saturn-core-ingest task 6  
+**Requirements**: 6.1, 6.2, 6.3
+
+### What was built
+
+#### `packages/ingest/src/xrf.ts`
+- `parseXrfCsv(csvContent, metadata)` - Parse XRF instrument exports
+- `loadMetadata(metaPath)` - Load required .meta.json sidecar
+- Column mapping: "Pb", "Units", "Reading No", "Sample", "Pb +/-", "Time"
+- Handles "< LOD" format for below-detection-limit values
+
+**Features:**
+- ✅ Maps common XRF column variations (fuzzy matching)
+- ✅ Extracts detection limits from "< 1.0" format
+- ✅ Requires .meta.json with source metadata (title, owner, year, location, product)
+- ✅ All records marked with method: "XRF" and extractedBy: "instrument"
+- ✅ Evidence snippet includes reading number and sample label
+
+**Test data:**
+- Created fixture with 4 XRF readings (including 1 below LOD)
+- Successfully ingested to staging.jsonl
+
+---
+
+## Task 7: Staging Management ✅ COMPLETE
+
+**Spec reference**: saturn-core-ingest task 7 (partial)  
+**Requirements**: 5.4, 5.5
+
+#### `packages/ingest/src/staging.ts`
+- `appendToStaging()` - Write drafts to data/staging.jsonl
+- `readStaging()` - Load all drafts from staging
+- `clearStaging()` - Clear after successful review
+- `moveToProcessed()` - Move source files after ingestion
+- `appendToRejects()` - Log failed extractions with reason
+
+---
+
+## Task 8: Review Workflow ✅ COMPLETE
+
+**Spec reference**: saturn-core-ingest task 8  
+**Requirements**: 7.1, 7.2, 7.3
+
+#### `packages/ingest/src/review.ts`
+- `reviewDrafts(drafts, existingRecords)` - Interactive terminal review UI
+- Shows for each draft: product, value, method, location, source, page, evidence snippet
+- Actions: [a]pprove / [e]dit / [r]eject / [s]kip / [q]uit
+- Merge with conflict detection
+- Only review workflow can set verification: 'verified' (enforces P10)
+
+**Review features:**
+- ✅ Clear display of evidence and provenance
+- ✅ Highlights below-detection-limit samples
+- ✅ Conflict detection during merge
+- ✅ Skipped drafts remain in staging for next review
+- ✅ Summary report after review
+
+---
+
+## CLI Commands Working
+
+```bash
+# Ingest XRF CSV (requires .meta.json sidecar)
+pnpm ingest sources/inbox/file.csv
+
+# Interactive review of staged drafts
+pnpm review
+
+# Validate dataset integrity
+pnpm validate:data
+
+# Run all property tests
+pnpm test
+```
+
+---
+
+## Summary: Day 2-3 Complete 🎉
+
+**Commits:**
+1. `4e61668` - Risk bands, identity, merge (Day 2)
+2. `3b4b2df` - XRF import and review workflow (Day 3)
+
+**Tasks Completed**: 1-8 (all core + ingest tasks)
+- ✅ Monorepo + schema + units
+- ✅ Risk bands
+- ✅ Identity + deduplication
+- ✅ Dataset validation
+- ✅ XRF CSV import
+- ✅ Staging management
+- ✅ Review workflow
+
+**What's NOT yet implemented:**
+- PDF extraction with LLM (Task 7.1-7.3 from spec)
+- Atlas UI (Tasks atlas 1-7)
+- MCP server (Tasks field-mcp 1-2)
+- Field logger PWA (Tasks field-mcp 2.1-2.5)
+- Real data ingestion from seed sources
+
+**Next**: Either continue with PDF extraction (needs LLM API) or start building the Atlas UI
+
+**Time**: ~4.5 hours total (Day 1: 1h, Day 2: 2h, Day 3: 1.5h)
