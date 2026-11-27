@@ -1,0 +1,237 @@
+/* SATURN Atlas Styles - Dark parchment theme */
+
+:root {
+  --parchment-dark: #1a1510;
+  --parchment-mid: #2d2419;
+  --parchment-light: #3d3225;
+  --text-primary: #e8dcc8;
+  --text-muted: #a89778;
+  --amber: #ff9500;
+  --amber-dim: #cc7700;
+  --border: #4d4435;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--parchment-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background: var(--parchment-mid);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 1rem;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--amber);
+}
+
+.saturn-symbol {
+  font-size: 2.5rem;
+  margin-right: 0.5rem;
+}
+
+.tagline {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.nav a:hover {
+  background: var(--parchment-light);
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Atlas Page */
+.atlas-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.summary h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--amber);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.stat {
+  background: var(--parchment-mid);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat strong {
+  font-size: 2rem;
+  color: var(--amber);
+  display: block;
+}
+
+.stat span {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.placeholder {
+  background: var(--parchment-mid);
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.placeholder p {
+  margin: 0.5rem 0;
+}
+
+.placeholder .note {
+  font-size: 0.875rem;
+}
+
+/* About Page */
+.about-page {
+  max-width: 800px;
+}
+
+.about-page h2 {
+  font-size: 2rem;
+  color: var(--amber);
+  margin-bottom: 2rem;
+}
+
+.about-page h3 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-page section {
+  margin-bottom: 2rem;
+}
+
+.about-page p {
+  margin-bottom: 1rem;
+}
+
+.about-page ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.about-page li {
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.about-page a {
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.about-page a:hover {
+  border-bottom-color: var(--amber);
+}
+
+.disclaimer {
+  background: var(--parchment-mid);
+  border-left: 3px solid var(--amber);
+  padding: 1rem;
+  font-style: italic;
+}
+
+/* Trust Banner */
+.trust-banner {
+  background: var(--parchment-mid);
+  border-top: 2px solid var(--amber);
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .saturn-symbol {
+    font-size: 2rem;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
