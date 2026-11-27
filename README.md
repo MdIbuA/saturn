@@ -25,6 +25,23 @@ Built with [Kiro](https://kiro.dev) for **[Kiroween 2026](https://kiro.dev/kirow
   - `Result<T, E>` type for type-safe error handling
   **Status**: Day 2 — Core logic complete (Tasks 1-4 ✓)
 
+### ✅ Completed
+
+- **Monorepo structure** with pnpm workspaces (4 packages)
+- **TypeScript strict mode** across all packages
+- **`@saturn/core`** — Pure domain logic:
+  - Zod schemas: `Record`, `DraftRecord`, `Threshold`, `Source`
+  - Unit conversion with measure separation (mass fraction vs leachate)
+  - `Result<T, E>` type for type-safe error handling
+  - Risk band calculation with cited thresholds
+  - Record ID generation and deduplication
+  - **55 property tests passing** (P1-P9, including bug caught by fast-check!)
+- **`@saturn/ingest`** — CLI with data validation (`pnpm validate:data`)
+- **All Kiro infrastructure**:
+  - 9 steering files (data integrity, safety, tech, testing)
+  - 3 specs with EARS requirements
+  - 4 automated hooks (test on save, validate on save, source intake, integrity review)
+
 ### 📋 Next Up
 
 Following [`docs/START-HERE.md`](docs/START-HERE.md) timeline:
