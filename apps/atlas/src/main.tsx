@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { type Record } from '@saturn/core';
+import { loadRecords, aggregateStats } from './data-loader';
 import './index.css';
 
 /**
@@ -9,6 +11,16 @@ import './index.css';
  */
 
 function App() {
+  const [records, setRecords] = useState<Record[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadRecords().then(data => {
+      setRecords(data);
+      setLoading(false);
+    });
+  }, []);
+
   return (
     <BrowserRouter>
       <div className="app">
@@ -27,10 +39,10 @@ function App() {
 
         <main className="main">
           <Routes>
-            <Route path="/" element={<AtlasPage />} />
+            <Route path="/" element={<AtlasPage records={records} loading={loading} />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/district/:state/:district" element={<DistrictPage />} />
-            <Route path="/record/:id" element={<RecordPage />} />
+            <Route path="/district/:state/:district" element={<DistrictPage records={records} />} />
+            <Route path="/record/:id" element={<RecordPage records={records} />} />
           </Routes>
         </main>
 
@@ -40,52 +52,71 @@ function App() {
   );
 }
 
-function AtlasPage() {
+function AtlasPage({ records, loading }: { records: Record[], loading: boolean }) {
+  const stats = aggregateStats(records);
+
+  if (loading) {
+    return (
+      <div className="atlas-page">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="atlas-page">
       <div className="summary">
         <h2>Lead Findings in India</h2>
         <div className="stats">
           <div className="stat">
-            <strong>0</strong>
+            <strong>{stats.verified}</strong>
             <span>Verified records</span>
           </div>
           <div className="stat">
-            <strong>0</strong>
+            <strong>{stats.districts}</strong>
             <span>Districts covered</span>
           </div>
           <div className="stat">
-            <strong>0</strong>
+            <strong>{stats.sources}</strong>
             <span>Sources</span>
           </div>
         </div>
       </div>
       
-      <div className="placeholder">
-        <p>🗺️ Map coming soon</p>
-        <p className="note">Task: atlas 1-3 (map, filters, district aggregation)</p>
-        <p className="note">
-          Once data/records.jsonl has verified records, they will appear here.
-        </p>
-      </div>
+      {stats.totalRecords === 0 ? (
+        <div className="placeholder">
+          <p>🗺️ No data yet</p>
+          <p className="note">Run: pnpm ingest sources/inbox/file.csv</p>
+          <p className="note">Then: pnpm review (approve drafts)</p>
+          <p className="note">Records will appear here after verification</p>
+        </div>
+      ) : (
+        <div className="placeholder">
+          <p>🗺️ Map coming soon</p>
+          <p className="note">Task: atlas 3.1 (Leaflet map with markers)</p>
+          <p className="note">{stats.totalRecords} records ready to plot</p>
+        </div>
+      )}
     </div>
   );
 }
 
-function DistrictPage() {
+function DistrictPage({ records }: { records: Record[] }) {
   return (
     <div className="district-page">
       <h2>District View</h2>
       <p>Task: atlas 4.1</p>
+      <p>{records.length} total records loaded</p>
     </div>
   );
 }
 
-function RecordPage() {
+function RecordPage({ records }: { records: Record[] }) {
   return (
     <div className="record-page">
       <h2>Record Detail</h2>
       <p>Task: atlas 4.2</p>
+      <p>{records.length} total records loaded</p>
     </div>
   );
 }

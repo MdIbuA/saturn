@@ -66,6 +66,11 @@ export function riskBand(
     (t) => t.productSubtype === record.productSubtype
   ) ?? matchingThresholds[0];
 
+  // Should never be undefined since we checked length above
+  if (!threshold) {
+    return 'noReferenceLimit';
+  }
+
   // For mass fractions, use normalisedPpm
   // For leachates, use reportedValue (must compare in same unit)
   let recordValue: number;

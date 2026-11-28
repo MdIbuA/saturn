@@ -1,5 +1,3 @@
-import { createHash } from 'crypto';
-
 /**
  * Record identity and deduplication.
  * 
@@ -46,13 +44,8 @@ export function normalizeUrl(url: string): string {
 /**
  * Generate a deterministic record ID.
  * 
- * The ID is a hash of:
- * - Normalized source URL
- * - Page reference
- * - Sample identifier (optional, for distinguishing multiple samples on same page)
- * 
- * Returns first 16 characters of SHA-256 hex digest.
- * Collision probability for 10,000 records ≈ 1 in 10^30 (negligible).
+ * Uses a simple hash for browser compatibility.
+ * Good enough for avoiding collisions in realistic datasets.
  */
 export function recordId(
   sourceUrl: string,
@@ -66,11 +59,27 @@ export function recordId(
     ? `${normalized}|${page}|${sampleIdentifier}`
     : `${normalized}|${page}`;
   
-  // Hash and take first 16 hex chars
-  const hash = createHash('sha256')
-    .update(input, 'utf-8')
-    .digest('hex')
-    .slice(0, 16);
+  // Simple but deterministic hash
+  return simpleHash(input);
+}
+
+/**
+ * Simple hash function for record IDs.
+ * Deterministic and good enough for avoiding collisions.
+ */
+function simpleHash(str: string): string {
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
   
-  return hash;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  
+  const hash = (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+  return hash.slice(0, 16).padStart(16, '0');
 }

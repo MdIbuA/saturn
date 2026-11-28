@@ -1,3 +1,30 @@
 {
-  "thresholds": []
+  "thresholds": [
+    {
+      "id": "india-fssai-spice-turmeric-2023",
+      "productClass": "spice",
+      "productSubtype": "turmeric",
+      "measure": "massFraction",
+      "limitValue": 10.0,
+      "limitUnit": "ppm",
+      "citation": {
+        "title": "Food Safety and Standards (Contaminants, Toxins and Residues) Regulations, 2011",
+        "url": "https://www.fssai.gov.in/",
+        "year": 2023
+      }
+    },
+    {
+      "id": "india-fssai-spice-general-2023",
+      "productClass": "spice",
+      "productSubtype": "*",
+      "measure": "massFraction",
+      "limitValue": 10.0,
+      "limitUnit": "ppm",
+      "citation": {
+        "title": "Food Safety and Standards (Contaminants, Toxins and Residues) Regulations, 2011",
+        "url": "https://www.fssai.gov.in/",
+        "year": 2023
+      }
+    }
+  ]
 }

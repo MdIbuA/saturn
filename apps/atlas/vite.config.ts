@@ -6,4 +6,5 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  publicDir: '../../data', // Copy data files to public
 });
