@@ -21,3 +21,6 @@ export * from './risk.js';
 // Record identity and deduplication
 export * from './identity.js';
 export * from './merge.js';
+
+// Aggregation and filtering
+export * from './aggregation.js';
