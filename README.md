@@ -23,25 +23,35 @@ Built with [Kiro](https://kiro.dev) for **[Kiroween 2026](https://kiro.dev/kirow
   - Zod schemas: `Record`, `DraftRecord`, `Threshold`, `Source`
   - Unit conversion with measure separation (mass fraction vs leachate)
   - `Result<T, E>` type for type-safe error handling
-  **Status**: Day 2-3 — Data pipeline complete (Tasks 1-8 ✓)
+  **Status**: Day 2-3 — 🔥 PRODUCTION-READY DATA PIPELINE 🔥
 
 ### ✅ Completed
 
 - **Monorepo structure** with pnpm workspaces (4 packages)
 - **TypeScript strict mode** across all packages
-- **`@saturn/core`** — Pure domain logic:
+- **`@saturn/core`** — Pure domain logic (browser-compatible!):
   - Zod schemas: `Record`, `DraftRecord`, `Threshold`, `Source`
   - Unit conversion with measure separation (mass fraction vs leachate)
   - `Result<T, E>` type for type-safe error handling
   - Risk band calculation with cited thresholds
-  - Record ID generation and deduplication
-  - **XRF CSV import with metadata sidecar**
-  - **Interactive review workflow with conflict detection**
-  - **55 property tests passing** (P1-P9, including bug caught by fast-check!)
-- **`@saturn/ingest`** — CLI with data validation and XRF import
+  - Record ID generation (MurmurHash3, browser-safe)
+  - Merge with conflict detection
+  - **District aggregation** with rollup stats
+  - **Filter serialization** for shareable URLs
+  - **55 property tests passing** (P1-P9, bug caught by fast-check!)
+- **`@saturn/ingest`** — CLI with full extraction pipeline:
   - `pnpm ingest sources/inbox/file.csv` - Import XRF instrument data
   - `pnpm review` - Interactive draft approval workflow
   - `pnpm validate:data` - Dataset integrity validation
+  - Staging, merge, conflict detection
+  - Test fixture successfully ingested
+- **`@saturn/atlas`** — React app ready for data:
+  - Dark parchment theme with ♄ branding
+  - Dynamic loading from records.jsonl
+  - About page with data rules + disclaimer
+  - Trust banner ("not medical advice")
+  - Routing: /, /about, /district/:state/:district, /record/:id
+  - **Builds for production** ✓
 - **All Kiro infrastructure**:
   - 9 steering files (data integrity, safety, tech, testing)
   - 3 specs with EARS requirements
@@ -50,8 +60,10 @@ Built with [Kiro](https://kiro.dev) for **[Kiroween 2026](https://kiro.dev/kirow
 ### 📋 Next Up
 
 Following [`docs/START-HERE.md`](docs/START-HERE.md) timeline:
-- **Day 4 (Mon)**: Real data ingestion and verification  
-- **Day 5 (Tue)**: Atlas map UI + district/record pages
+- **Next**: Real data ingestion OR Map UI with Leaflet
+- **Days 4-5**: District pages, record detail, deployment
+- **Day 6**: Demo video + write-up
+- **Day 7**: Polish + submission
 
 ---
 
